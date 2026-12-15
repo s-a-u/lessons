@@ -14,17 +14,7 @@
   </thead>
 
   <tbody>
-  <% @tickets.each do |ticket| %>
-      <tr>
-        <td><%= ticket.user.try(:name) %></td>
-        <td><%= ticket.train.try(:number) %></td>
-        <td><%= ticket.first_station.try(:title) %></td>
-        <td><%= ticket.latest_station.try(:title) %></td>
-        <td><%= link_to 'Show', ticket %></td>
-        <td><%= link_to 'Edit', edit_ticket_path(ticket) %></td>
-        <td><%= link_to 'Destroy', ticket, method: :delete, data: { confirm: 'Are you sure?' } %></td>
-      </tr>
-  <% end %>
+  <%= render @tickets %>
   </tbody>
 </table>
 
