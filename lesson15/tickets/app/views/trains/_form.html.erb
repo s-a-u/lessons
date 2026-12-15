@@ -1,0 +1,25 @@
+<%= form_with model: train do |f| %>
+  <%= render "common/errors", resource: train %>
+
+  <div class="field">
+    <%= f.label :number %>
+    <%= f.text_field :number, required: true %>
+  </div>
+
+  <div class="field">
+    <%= f.label :route_id, "Route" %>
+    <%= f.collection_select :route_id, Route.order(:title), :id, :title, include_blank: "—" %>
+  </div>
+
+  <div class="field">
+    <%= f.label :current_station_id, "Current station" %>
+    <%= f.collection_select :current_station_id, RailwayStation.order(:title), :id, :title, include_blank: "—" %>
+  </div>
+
+  <div class="field">
+    <%= f.label :car_ids, "Cars" %>
+    <%= f.collection_select :car_ids, Car.where(train_id: [nil, train.id]).order(:number), :id, ->(car) { "№#{car.number} #{car.type_name}" }, {}, { multiple: true, size: 6 } %>
+  </div>
+
+  <%= f.submit %>
+<% end %>

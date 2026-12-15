@@ -1,0 +1,30 @@
+<%= form_with model: ticket do |f| %>
+  <%= render "common/errors", resource: ticket %>
+
+  <div class="field">
+    <%= f.label :user_id, "User" %>
+    <%= f.collection_select :user_id, User.order(:name), :id, :name, include_blank: "—" %>
+  </div>
+
+  <div class="field">
+    <%= f.label :user_name, "Or passenger name" %>
+    <%= f.text_field :user_name %>
+  </div>
+
+  <div class="field">
+    <%= f.label :train_id, "Train" %>
+    <%= f.collection_select :train_id, Train.order(:number), :id, :number %>
+  </div>
+
+  <div class="field">
+    <%= f.label :first_station_id, "From" %>
+    <%= f.collection_select :first_station_id, RailwayStation.order(:title), :id, :title %>
+  </div>
+
+  <div class="field">
+    <%= f.label :latest_station_id, "To" %>
+    <%= f.collection_select :latest_station_id, RailwayStation.order(:title), :id, :title %>
+  </div>
+
+  <%= f.submit %>
+<% end %>

@@ -1,0 +1,18 @@
+coupe:
+  type: CoupeCar
+  number: 1
+  train: k091
+  upper_seats: 18
+  lower_seats: 18
+platscart:
+  type: PlatscartCar
+  number: 2
+  train: k091
+  upper_seats: 18
+  lower_seats: 18
+  side_upper_seats: 9
+  side_lower_seats: 9
+free_sv:
+  type: SvCar
+  number: 3
+  lower_seats: 18

@@ -1,0 +1,6 @@
+west_kiev:
+  route: west
+  railway_station: kiev
+west_lviv:
+  route: west
+  railway_station: lviv

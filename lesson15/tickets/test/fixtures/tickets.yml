@@ -1,0 +1,10 @@
+ivan_west:
+  train: k091
+  user: ivan
+  first_station: kiev
+  latest_station: lviv
+guest:
+  train: k091
+  user_name: Guest
+  first_station: lviv
+  latest_station: kiev

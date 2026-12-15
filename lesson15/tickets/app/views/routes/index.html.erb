@@ -1,0 +1,16 @@
+<% content_for :title, "Routes" %>
+<h1>Routes</h1>
+
+<table>
+  <thead><tr><th>Route</th><th>Stations</th></tr></thead>
+  <tbody>
+    <% @routes.each do |route| %>
+      <tr>
+        <td><%= link_to route.title, route %></td>
+        <td><%= route.railway_stations.map(&:title).join(" → ") %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<%= link_to "New route", new_route_path, class: "button" %>

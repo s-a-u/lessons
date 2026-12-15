@@ -1,0 +1,30 @@
+<% content_for :title, "Train #{@train.number}" %>
+<h1>Train <%= @train.number %></h1>
+
+<p><strong>Route:</strong> <%= @train.route ? link_to(@train.route.title, @train.route) : "unknown" %></p>
+<p><strong>Current station:</strong> <%= @train.current_station ? link_to(@train.current_station.title, @train.current_station) : "unknown" %></p>
+
+<h2>Cars</h2>
+<% if @train.cars.any? %>
+  <table>
+    <thead><tr><th>№</th><th>Type</th><th>Seats</th></tr></thead>
+    <tbody>
+      <% @train.cars.each do |car| %>
+        <tr><td><%= link_to car.number || "—", car %></td><td><%= car.type_name %></td><td><%= car.seats_total %></td></tr>
+      <% end %>
+    </tbody>
+  </table>
+  <p>
+    Upper: <%= @train.seats_count(:upper_seats) %>,
+    lower: <%= @train.seats_count(:lower_seats) %>,
+    side upper: <%= @train.seats_count(:side_upper_seats) %>,
+    side lower: <%= @train.seats_count(:side_lower_seats) %>,
+    seated: <%= @train.seats_count(:bucket_seats) %>
+  </p>
+<% else %>
+  <p>No cars.</p>
+<% end %>
+
+<p><strong>Tickets sold:</strong> <%= @train.tickets.size %></p>
+
+<%= render "common/actions", record: @train, back: trains_path %>
