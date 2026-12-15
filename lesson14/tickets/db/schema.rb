@@ -11,15 +11,18 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20160820074550) do
+ActiveRecord::Schema.define(version: 20160910115710) do
 
   create_table "cars", force: :cascade do |t|
     t.string   "car_type"
     t.integer  "upper_seats"
     t.integer  "lower_seats"
-    t.datetime "created_at",  null: false
-    t.datetime "updated_at",  null: false
+    t.datetime "created_at",       null: false
+    t.datetime "updated_at",       null: false
     t.integer  "train_id"
+    t.integer  "side_upper_seats"
+    t.integer  "side_lower_seats"
+    t.integer  "sit_seats"
   end
 
   create_table "railway_stations", force: :cascade do |t|
@@ -45,6 +48,7 @@ ActiveRecord::Schema.define(version: 20160820074550) do
     t.integer  "latest_station_id"
     t.integer  "train_id"
     t.integer  "user_id"
+    t.string   "user_name"
   end
 
   create_table "trains", force: :cascade do |t|

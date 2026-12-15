@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
-  <component name="DataSourceManagerImpl" format="xml" hash="1843365650">
-    <data-source source="LOCAL" name="SQLite -" uuid="fb015dba-634f-459e-afe6-1be86c47e76d">
+  <component name="DataSourceManagerImpl" format="xml" hash="4220482478">
+    <data-source source="LOCAL" name="SQLite -" uuid="34834a30-6c5a-4e2f-903f-3518c1789e8f">
       <driver-ref>sqlite.xerial</driver-ref>
       <synchronize>true</synchronize>
       <jdbc-driver>org.sqlite.JDBC</jdbc-driver>
-      <jdbc-url>jdbc:sqlite:$PROJECT_DIR$/../lesson15/tickets/db/development.sqlite3</jdbc-url>
+      <jdbc-url>jdbc:sqlite:</jdbc-url>
       <libraries />
     </data-source>
   </component>
