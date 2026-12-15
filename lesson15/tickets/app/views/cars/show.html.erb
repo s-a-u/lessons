@@ -1,0 +1,15 @@
+<% content_for :title, "Car #{@car.number}" %>
+<h1>Car <%= @car.number %> (<%= @car.type_name %>)</h1>
+
+<p><strong>Train:</strong> <%= @car.train ? link_to(@car.train.number, @car.train) : "not attached" %></p>
+
+<table>
+  <tbody>
+    <% Car::SEAT_KINDS.each do |kind| %>
+      <tr><th><%= Car.human_attribute_name(kind) %></th><td><%= @car.public_send(kind) %></td></tr>
+    <% end %>
+    <tr><th>Total</th><td><%= @car.seats_total %></td></tr>
+  </tbody>
+</table>
+
+<%= render "common/actions", record: @car, back: cars_path %>

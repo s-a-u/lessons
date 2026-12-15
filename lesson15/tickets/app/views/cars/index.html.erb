@@ -1,0 +1,18 @@
+<% content_for :title, "Cars" %>
+<h1>Cars</h1>
+
+<table>
+  <thead><tr><th>№</th><th>Type</th><th>Train</th><th>Seats</th></tr></thead>
+  <tbody>
+    <% @cars.each do |car| %>
+      <tr>
+        <td><%= link_to car.number || "—", car %></td>
+        <td><%= car.type_name %></td>
+        <td><%= car.train ? link_to(car.train.number, car.train) : "—" %></td>
+        <td><%= car.seats_total %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<%= link_to "New car", new_car_path, class: "button" %>

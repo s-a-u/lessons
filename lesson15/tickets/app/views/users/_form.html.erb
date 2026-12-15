@@ -1,0 +1,10 @@
+<%= form_with model: user do |f| %>
+  <%= render "common/errors", resource: user %>
+
+  <div class="field">
+    <%= f.label :name %>
+    <%= f.text_field :name, required: true %>
+  </div>
+
+  <%= f.submit %>
+<% end %>

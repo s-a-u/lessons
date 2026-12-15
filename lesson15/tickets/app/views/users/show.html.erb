@@ -1,0 +1,15 @@
+<% content_for :title, @user.name %>
+<h1><%= @user.name %></h1>
+
+<h2>Tickets</h2>
+<% if @user.tickets.any? %>
+  <ul>
+    <% @user.tickets.includes(:train, :first_station, :latest_station).each do |ticket| %>
+      <li><%= link_to "##{ticket.id}", ticket %>: train <%= ticket.train.number %>, <%= ticket.first_station.title %> → <%= ticket.latest_station.title %></li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>No tickets.</p>
+<% end %>
+
+<%= render "common/actions", record: @user, back: users_path %>

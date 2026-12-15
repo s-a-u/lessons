@@ -1,0 +1,12 @@
+<%= form_with model: route do |f| %>
+  <%= render "common/errors", resource: route %>
+
+  <p class="hint">The route title is built from its first and last station.</p>
+
+  <div class="field">
+    <%= f.label :railway_station_ids, "Stations (at least 2)" %>
+    <%= f.collection_select :railway_station_ids, RailwayStation.order(:title), :id, :title, {}, { multiple: true, size: 6 } %>
+  </div>
+
+  <%= f.submit %>
+<% end %>

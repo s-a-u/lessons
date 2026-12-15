@@ -1,0 +1,27 @@
+/*
+ * This is a manifest file that'll be compiled into application.css.
+ *
+ * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
+ * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
+ * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
+ * depending on specificity.
+ *
+ * Consider organizing styles into separate files for maintainability.
+ */
+
+body { font-family: system-ui, sans-serif; margin: 0; color: #222; }
+nav { display: flex; gap: 1rem; padding: .75rem 1.5rem; background: #1f3a5f; }
+nav a { color: #fff; text-decoration: none; }
+main { max-width: 56rem; padding: 1rem 1.5rem; }
+footer { padding: 1rem 1.5rem; color: #888; font-size: .85rem; }
+table { border-collapse: collapse; margin-bottom: 1rem; }
+th, td { padding: .35rem .75rem; border-bottom: 1px solid #ddd; text-align: left; }
+.field { margin-bottom: .75rem; }
+.field label { display: block; font-weight: 600; margin-bottom: .2rem; }
+.notice { color: #176b2c; }
+.errors { border: 1px solid #c00; padding: .5rem 1rem; margin-bottom: 1rem; }
+.errors h2 { font-size: 1rem; color: #c00; }
+.hint { color: #666; font-size: .9rem; }
+.actions { display: flex; gap: 1rem; align-items: center; margin-top: 1rem; }
+.actions form { margin: 0; }
+.button { display: inline-block; margin-top: .5rem; }

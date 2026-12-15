@@ -1,0 +1,31 @@
+<%= form_with model: car do |f| %>
+  <%= render "common/errors", resource: car %>
+
+  <div class="field">
+    <%= f.label :type, "Car type" %>
+    <%= f.select :type, Car::TYPES.invert, include_blank: "—" %>
+  </div>
+
+  <div class="field">
+    <%= f.label :number %>
+    <%= f.number_field :number, min: 1 %>
+  </div>
+
+  <div class="field">
+    <%= f.label :train_id, "Train" %>
+    <%= f.collection_select :train_id, Train.order(:number), :id, :number, include_blank: "—" %>
+  </div>
+
+  <fieldset>
+    <legend>Seats</legend>
+    <% Car::SEAT_KINDS.each do |kind| %>
+      <div class="field">
+        <%= f.label kind %>
+        <%= f.number_field kind, min: 0 %>
+      </div>
+    <% end %>
+    <p class="hint">Купе: upper + lower; Плацкарт: upper + lower + side; СВ: lower; Сидячий: seated.</p>
+  </fieldset>
+
+  <%= f.submit %>
+<% end %>

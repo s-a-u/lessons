@@ -1,0 +1,10 @@
+<%= form_with model: railway_station do |f| %>
+  <%= render "common/errors", resource: railway_station %>
+
+  <div class="field">
+    <%= f.label :title %>
+    <%= f.text_field :title, required: true %>
+  </div>
+
+  <%= f.submit %>
+<% end %>

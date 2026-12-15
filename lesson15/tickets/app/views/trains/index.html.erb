@@ -1,0 +1,18 @@
+<% content_for :title, "Trains" %>
+<h1>Trains</h1>
+
+<table>
+  <thead><tr><th>Number</th><th>Route</th><th>Current station</th><th>Cars</th></tr></thead>
+  <tbody>
+    <% @trains.each do |train| %>
+      <tr>
+        <td><%= link_to train.number, train %></td>
+        <td><%= train.route&.title || "—" %></td>
+        <td><%= train.current_station&.title || "—" %></td>
+        <td><%= train.cars.size %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<%= link_to "New train", new_train_path, class: "button" %>

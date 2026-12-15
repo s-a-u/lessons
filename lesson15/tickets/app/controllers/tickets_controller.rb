@@ -1,0 +1,50 @@
+class TicketsController < ApplicationController
+  before_action :set_ticket, only: %i[show edit update destroy]
+
+  def index
+    @tickets = Ticket.includes(:train, :user, :first_station, :latest_station).order(:id)
+  end
+
+  def show
+  end
+
+  def new
+    @ticket = Ticket.new
+  end
+
+  def edit
+  end
+
+  def create
+    @ticket = Ticket.new(ticket_params)
+
+    if @ticket.save
+      redirect_to @ticket, notice: "Ticket was successfully created."
+    else
+      render :new, status: :unprocessable_content
+    end
+  end
+
+  def update
+    if @ticket.update(ticket_params)
+      redirect_to @ticket, notice: "Ticket was successfully updated.", status: :see_other
+    else
+      render :edit, status: :unprocessable_content
+    end
+  end
+
+  def destroy
+    @ticket.destroy!
+    redirect_to tickets_path, notice: "Ticket was successfully deleted.", status: :see_other
+  end
+
+  private
+
+  def set_ticket
+    @ticket = Ticket.find(params.expect(:id))
+  end
+
+  def ticket_params
+    params.expect(ticket: [ :train_id, :user_id, :user_name, :first_station_id, :latest_station_id ])
+  end
+end

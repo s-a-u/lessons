@@ -1,0 +1,14 @@
+<% content_for :title, @route.title %>
+<h1>Route <%= @route.title %></h1>
+
+<h2>Stations</h2>
+<ol><% @route.railway_stations.each do |station| %><li><%= link_to station.title, station %></li><% end %></ol>
+
+<h2>Trains</h2>
+<% if @route.trains.any? %>
+  <ul><% @route.trains.each do |train| %><li><%= link_to train.number, train %></li><% end %></ul>
+<% else %>
+  <p>No trains on this route.</p>
+<% end %>
+
+<%= render "common/actions", record: @route, back: routes_path %>

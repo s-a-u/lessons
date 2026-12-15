@@ -1,0 +1,6 @@
+<% content_for :title, "New ticket" %>
+<h1>New ticket</h1>
+
+<%= render "form", ticket: @ticket %>
+
+<%= link_to "Back", tickets_path %>

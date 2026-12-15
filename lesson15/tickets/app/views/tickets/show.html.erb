@@ -1,0 +1,9 @@
+<% content_for :title, "Ticket #{@ticket.id}" %>
+<h1>Ticket #<%= @ticket.id %></h1>
+
+<p><strong>Passenger:</strong> <%= @ticket.passenger_name %></p>
+<p><strong>Train:</strong> <%= link_to @ticket.train.number, @ticket.train %></p>
+<p><strong>From:</strong> <%= @ticket.first_station.title %></p>
+<p><strong>To:</strong> <%= @ticket.latest_station.title %></p>
+
+<%= render "common/actions", record: @ticket, back: tickets_path %>

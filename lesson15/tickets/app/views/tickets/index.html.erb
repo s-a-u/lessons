@@ -1,0 +1,19 @@
+<% content_for :title, "Tickets" %>
+<h1>Tickets</h1>
+
+<table>
+  <thead><tr><th>#</th><th>Passenger</th><th>Train</th><th>From</th><th>To</th></tr></thead>
+  <tbody>
+    <% @tickets.each do |ticket| %>
+      <tr>
+        <td><%= link_to ticket.id, ticket %></td>
+        <td><%= ticket.passenger_name %></td>
+        <td><%= ticket.train.number %></td>
+        <td><%= ticket.first_station.title %></td>
+        <td><%= ticket.latest_station.title %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<%= link_to "New ticket", new_ticket_path, class: "button" %>
