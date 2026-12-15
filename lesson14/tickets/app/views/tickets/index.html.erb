@@ -5,7 +5,10 @@
 <table>
   <thead>
   <tr>
-    <th>Ticket</th>
+    <th>User</th>
+    <th>Train</th>
+    <th>First Station</th>
+    <th>Latest Station</th>
     <th colspan="3"></th>
   </tr>
   </thead>
@@ -13,10 +16,10 @@
   <tbody>
   <% @tickets.each do |ticket| %>
       <tr>
-        <td><%= ticket.user.name %></td>
-        <td><%= ticket.train.number %></td>
-        <td><%= ticket.first_station.title %></td>
-        <td><%= ticket.last_station.title %></td>
+        <td><%= ticket.user.try(:name) %></td>
+        <td><%= ticket.train.try(:number) %></td>
+        <td><%= ticket.first_station.try(:title) %></td>
+        <td><%= ticket.latest_station.try(:title) %></td>
 
         <td><%= link_to 'Show', ticket %></td>
         <td><%= link_to 'Edit', edit_ticket_path(ticket) %></td>

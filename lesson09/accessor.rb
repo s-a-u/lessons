@@ -1,6 +1,6 @@
 module Accessor
 	
-  def attr_accessor_with_histry(*names)
+  def attr_accessor_with_history(*names)
     names.each do |name|
       var_name = "@#{name}".to_sym
       var_history = "@#{name}_history".to_sym
@@ -21,7 +21,7 @@ module Accessor
     var_name = "@#{name}".to_sym
     define_method(name) { instance_variable_get(var_name) }
     define_method("#{name}=".to_sym) do |value|
-      raise ArgumentError,'wrong val class' unless instance_of?(klass)
+      raise ArgumentError,'wrong val class' unless value.is_a?(klass)
       instance_variable_set(var_name, value)
     end
   end

@@ -6,7 +6,7 @@
 </p>
 
 <p>
-  <srtong>At Route :</srtong>
+  <strong>At Route :</strong>
   <% if @train.current_route.present? %>
   <%= @train.current_route.title %>
       <% else %>
@@ -15,12 +15,21 @@
 </p>
 
 <p>
-  <srtong>Car :</srtong>
-  <% if @train.cars.present? %>
-      <%= @train.cars.car_type %>
+  <strong>Cars :</strong>
+  <% if @train.cars.any? %>
+    <ul>
+      <% @train.cars.each do |car| %>
+        <li><%= link_to car.car_type, car %></li>
+      <% end %>
+    </ul>
   <% else %>
-      unknown_car_type
+      no cars
   <% end %>
+</p>
+
+<p>
+  <strong>Tickets :</strong>
+  <%= @train.tickets.count %>
 </p>
 
 <%= link_to 'Edit', edit_train_path(@train) %> |

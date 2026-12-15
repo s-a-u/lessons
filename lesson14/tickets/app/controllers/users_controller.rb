@@ -35,7 +35,7 @@ class UsersController < ApplicationController
 
   def destroy
     @user.destroy
-    redirect_to user_path
+    redirect_to users_path
   end
 
   private
@@ -45,6 +45,6 @@ class UsersController < ApplicationController
   end
 
   def user_params
-    params.require(:user).permit(:id,:name)
+    params.require(:user).permit(:name)
   end
 end

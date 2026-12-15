@@ -1,8 +1,7 @@
 Rails.application.routes.draw do
   resources :routes
-  get 'routes/index'
 
-  root'routes#index'
+  root 'routes#index'
 
   resources :railway_stations
 

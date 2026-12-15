@@ -3,14 +3,14 @@ products ={}
 loop do
 	 puts "Введите название товара"
 
-  name = gets.chomp
-   break if name == "стоп"	
+  name = gets.to_s.chomp
+  break if name == "стоп" || name.empty?	
  
   puts "Введите цену товара"
-  amount=gets.to_f
+  price=gets.to_f
 
   puts "Введите количество товара"
-  price=gets.to_f
+  amount=gets.to_f
 
 products[name] ={
 	amount: amount,

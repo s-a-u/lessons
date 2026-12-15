@@ -10,17 +10,10 @@ class RailwayStation
   end
   def show_type_trains
     puts @trains.select{|train| train.type == :pass }
-<<<<<<< HEAD
-	  puts @trains.select{|train| train.type == :cargo }
-	end
-	def depart_train(train)
-      @trains.delete(train)
-=======
     puts @trains.select{|train| train.type == :cargo }
   end
   def depart_train(train)
     @trains.delete(train)
->>>>>>> 8fd81e0ec3a9efb5e094caf6c40a5d914a2751d5
   end	
   def show_trains
     @trains.each {|train| puts train}

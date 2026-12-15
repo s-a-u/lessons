@@ -45,6 +45,6 @@ class CarsController < ApplicationController
   end
 
   def car_params
-    params.require(:car).permit(:id,:car_type)
+    params.require(:car).permit(:car_type, :upper_seats, :lower_seats, :train_id)
   end
 end

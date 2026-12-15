@@ -28,23 +28,25 @@ module Validator
 
   module InstanceMethods
     def validate!
-      @@validate_rules.each do |rule|
+      self.class.class_variable_get(:@@validate_rules).each do |rule|
+        value = instance_variable_get("@#{rule[:name]}".to_sym)
         case rule[:rule]
         when :format
-          raise 'format error' unless instance_variable_get("@#{rule[:name]}".to_sym) =~ rule[:arg]
+          raise 'format error' unless value =~ rule[:arg]
         when :type
-          raise 'type error' unless instance_variable_get("@#{rule[:name]}".to_sym).instance_of(rule[:arg])
+          raise 'type error' unless value.instance_of?(rule[:arg])
         when :presence
-          railse 'presence' if (instance_variable_get("@#{rule[:name]}".to_sym) == nil) || (instance_variable_get("@#{rule[:name]}".to_sym) == '')
+          raise 'presence' if value.nil? || value == ''
         end
       end
+      true
     end
   end
 
   module ClassMethods
     def validate(name, rule, arg = nil)
-      @@validate_rules ||= []
-      @@validate_rules << {
+      class_variable_set(:@@validate_rules, []) unless class_variable_defined?(:@@validate_rules)
+      class_variable_get(:@@validate_rules) << {
         name: name,
         rule: rule,
         arg: arg
@@ -60,12 +62,12 @@ class Test
   # include MyAttrAccessor
   my_attr_accessor :a, :b, :c
 
-  validate :a, :format, /^d+$/
+  validate :a, :format, /^\d+$/
   validate :a, :presence
   validate :b, :presence
   validate :station, :type, RailwayStation
-  
 
+  @@seats = 45
 end
 
 class Train
@@ -77,4 +79,3 @@ class Train
   validate :number, :presence
 end
 
-@@seats = 45

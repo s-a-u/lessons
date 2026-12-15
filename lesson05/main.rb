@@ -1,4 +1,4 @@
-load 'Module.rb'
+load 'Fabricant.rb'
 load 'Train.rb'
 load 'PassangerTrain.rb'
 load 'CargoTrain.rb'

@@ -10,7 +10,11 @@ load 'cargo_car.rb'
 
 t1 = PassangerTrain.new('d11-a2')
 t2 = CargoTrain.new('ds3-q1')
-t2 = CargoTrain.new('ds3') # 'number wrong format'- проверка
+begin
+  CargoTrain.new('ds3') # 'number wrong format'- проверка
+rescue RuntimeError => e
+  puts "Ошибка: #{e.message}"
+end
 t2.add_car(CargoCar.new(100))
 t2.add_car(CargoCar.new(100))
 t1.add_car(PassCar.new(40))
@@ -54,7 +58,7 @@ t2.each_car { |c| puts c }
 
 load 'module.rb'
 test = Test.new
-puts Test.instance_eval('@@seats')
+puts Test.class_variable_get(:@@seats)
 
 Test.class_eval do 
 	def m

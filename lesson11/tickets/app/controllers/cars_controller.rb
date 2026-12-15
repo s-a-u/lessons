@@ -35,7 +35,7 @@ class CarsController < ApplicationController
 
   def destroy
     @car.destroy
-    redirect_to '/cars'
+    redirect_to cars_path
   end
 
   private
@@ -45,6 +45,6 @@ class CarsController < ApplicationController
   end
 
   def car_params
-    params.require(:car).permit(:id,:car_type, :train_id)
+    params.require(:car).permit(:car_type, :upper_seats, :lower_seats, :train_id)
   end
 end

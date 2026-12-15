@@ -50,7 +50,7 @@ t2.each_car { |c| puts c }
 # t2.far{|train| raise "train not Train.class" if !train.is_a?(Train)}
 load 'module.rb'
 test = Test.new
-puts Test.instance_eval('@@seats')
+puts Test.class_variable_get(:@@seats)
 
 Test.class_eval do 
 	def m
