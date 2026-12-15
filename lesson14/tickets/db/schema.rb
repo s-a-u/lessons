@@ -23,6 +23,7 @@ ActiveRecord::Schema.define(version: 20160910115710) do
     t.integer  "side_upper_seats"
     t.integer  "side_lower_seats"
     t.integer  "sit_seats"
+    t.string   "type"
   end
 
   create_table "railway_stations", force: :cascade do |t|

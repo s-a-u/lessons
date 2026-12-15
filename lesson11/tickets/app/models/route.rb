@@ -11,6 +11,7 @@ class Route < ActiveRecord::Base
   private
 
   def set_name
+    return if railway_stations.size < 2
     self.title = "#{railway_stations.first.title} - #{railway_stations.last.title}"
   end
 

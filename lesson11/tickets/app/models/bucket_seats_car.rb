@@ -1,3 +1,3 @@
 class BucketSeatsCar < Car
-  validates :bucket_seates, presence: true
+  validates :bucket_seats, presence: true
 end

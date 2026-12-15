@@ -1,4 +1,3 @@
 class PlatscartCar < Car
-  validates :upper_seates,:lower_seates,:side_upper_seates,:side_lower_seates, presence: true
-
+  validates :upper_seats, :lower_seats, :side_upper_seats, :side_lower_seats, presence: true
 end
