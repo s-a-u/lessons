@@ -18,6 +18,11 @@
       <%= f.collection_select :current_station_id, RailwayStation.all, :id, :title, include_blank: true %>
     </div>
 
+    <div class="field">
+      <%= f.label :car_ids, "Cars" %>
+      <%= f.collection_select :car_ids, Car.all, :id, :car_type, {}, { multiple: true } %>
+    </div>
+
     <div class="actions">
     <%= f.submit "#{ @train.new_record? ? 'create_train' :'edit_train'}" %>
   </div>
